@@ -2,6 +2,7 @@
 
 **Aluno:** Ryan Kaique  
 **Instituição:** SENAI Belo Jardim  
+**Turma:** 251.009 NEM SESI  
 **Professor:** Ryan Oliveira  
 
 ## Descrição
