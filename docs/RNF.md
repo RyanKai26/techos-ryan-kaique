@@ -1,25 +1,36 @@
 # Requisitos Não Funcionais (RNF) — TechOS
 
-Este documento define requisitos não funcionais mensuráveis para o Sistema TechOS, considerando qualidade de software, desempenho, segurança e acessibilidade.
+Os requisitos não funcionais definem critérios de qualidade que o Sistema TechOS deverá atender.
 
-## Requisitos
+## RNF01 — Desempenho
+As principais páginas do sistema deverão carregar em até 3 segundos em condições normais de uso no ambiente de testes local.
 
-- **RNF01 [Desempenho — Eficiência de desempenho]:** Os endpoints da API devem responder em até **250 ms**, considerando uma carga de **50 requisições simultâneas** em ambiente de teste.
+## RNF02 — Segurança de senhas
+As senhas dos usuários deverão ser armazenadas utilizando hash seguro, por meio de `password_hash()` do PHP, e verificadas com `password_verify()`. Senhas não poderão ser salvas em texto puro.
 
-- **RNF02 [Segurança — Proteção de dados]:** As senhas dos usuários devem ser armazenadas somente como hash, utilizando **bcrypt** ou `password_hash`, com custo/fator de trabalho igual ou superior a **10**. Senhas em texto puro não devem ser armazenadas.
+## RNF03 — Controle de acesso
+As páginas internas deverão exigir autenticação. Usuários não autenticados deverão ser encaminhados para a tela de login.
 
-- **RNF03 [Segurança — Controle de acesso]:** As rotas privadas da API devem exigir autenticação por token **Bearer JWT**, com expiração máxima de **8 horas**. Requisições sem token válido devem ser recusadas.
+## RNF04 — Validação de dados
+Os campos obrigatórios deverão ser validados antes do cadastro ou alteração. O sistema deverá apresentar mensagens claras quando houver dados inválidos.
 
-- **RNF04 [Acessibilidade — WCAG 2.1]:** A interface deve apresentar contraste mínimo de **4,5:1** para textos comuns e permitir navegação por teclado em todos os campos e controles principais.
+## RNF05 — Proteção contra SQL Injection
+As operações no banco de dados deverão utilizar consultas preparadas com PDO ou MySQLi, evitando concatenar diretamente dados digitados pelo usuário nos comandos SQL.
 
-- **RNF05 [Confiabilidade]:** Em caso de falha de validação ao cadastrar ou atualizar uma ordem de serviço, o sistema deve apresentar uma mensagem de erro e preservar os dados já registrados no banco, sem criar registros incompletos.
+## RNF06 — Usabilidade
+As telas deverão apresentar nomes claros para campos, botões e ações. Mensagens de sucesso e erro deverão informar ao usuário o resultado da operação.
 
-- **RNF06 [Usabilidade]:** As ações principais (consultar, cadastrar e atualizar uma ordem de serviço) devem estar acessíveis a partir da interface principal em no máximo **3 etapas de navegação**.
+## RNF07 — Manutenibilidade
+O código deverá ser organizado em arquivos e pastas com responsabilidades separadas, utilizando a arquitetura MVC na implementação do sistema.
 
-- **RNF07 [Compatibilidade]:** A interface web deve funcionar nas versões estáveis atuais dos navegadores **Google Chrome, Microsoft Edge e Mozilla Firefox**, sem perda das funções principais de consulta e cadastro.
+## RNF08 — Compatibilidade
+O sistema deverá funcionar nas versões atuais dos navegadores Google Chrome e Microsoft Edge, em computador.
 
-- **RNF08 [Manutenibilidade]:** O código-fonte deve ser organizado em camadas separadas (interface, regras de negócio e acesso a dados), e cada arquivo de código deve ter uma responsabilidade principal claramente identificável.
+## RNF09 — Integridade dos dados
+O sistema deverá impedir operações que deixem registros relacionados inconsistentes, respeitando os relacionamentos definidos no banco de dados.
+
+## RNF10 — Disponibilidade no ambiente de desenvolvimento
+Durante os testes, o sistema deverá poder ser executado localmente por meio do XAMPP, com Apache e MySQL iniciados.
 
 ## Verificação
-
-Os requisitos serão verificados por testes de desempenho da API, inspeção do armazenamento de senhas e autenticação, avaliação de contraste e navegação por teclado, testes funcionais nos navegadores indicados e revisão da organização do código.
+Cada requisito deverá ser conferido durante os testes do sistema. Quando possível, o resultado deverá ser registrado no relatório de testes.
