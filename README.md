@@ -46,3 +46,31 @@ O Backend se comunica com o MySQL por SQL/TCP, na porta 3306.
 
 ![Arquitetura TechOS](docs/arquitetura-techos.png)
 
+
+
+## Gerenciamento de dependências PHP
+
+O TechOS utiliza o Composer para gerenciar suas bibliotecas PHP.
+
+### Requisitos
+
+- PHP 8.0 ou superior
+- Composer
+- MySQL ou MariaDB
+
+### Instalação
+
+1. Instale o Composer: https://getcomposer.org/
+2. Abra o terminal na pasta raiz do projeto.
+3. Execute o comando:
+
+```bash
+composer install
+```
+
+### Dependências utilizadas
+
+- firebase/php-jwt: gerenciamento de tokens JWT.
+- vlucas/phpdotenv: carregamento de variáveis de ambiente do arquivo .env.
+
+O arquivo composer.json contém as dependências e as configurações de carregamento automático das classes.
