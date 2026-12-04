@@ -1,3 +1,4 @@
+
 <?php
 
 class Usuario {
@@ -33,6 +34,10 @@ class Usuario {
         }
 
         $this->tipo = $tipo;
+    }
+
+    public function obterPermissoes() {
+        return ["Acessar sistema"];
     }
 
     public function exibirDados() {
