@@ -1,0 +1,19 @@
+<?php
+
+require_once 'src/models/Usuario.php';
+require_once 'src/models/Equipamento.php';
+require_once 'src/models/OrdemServico.php';
+
+echo "=== USUARIO ===\n";
+$usuario = new Usuario("Carlos", "carlos@techos.com", "Técnico");
+$usuario->exibirDados();
+
+echo "\n=== EQUIPAMENTO ===\n";
+$equipamento = new Equipamento("Notebook", "Dell", "NT-001");
+$equipamento->exibirDados();
+
+echo "\n=== ORDEM DE SERVIÇO ===\n";
+$ordem = new OrdemServico(1, "Troca de tela", "Aberta", 350.00);
+$ordem->exibirDados();
+
+?>
