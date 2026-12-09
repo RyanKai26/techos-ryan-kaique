@@ -1,12 +1,4 @@
-
 <?php
-
-$autoload = __DIR__ . '/../../vendor/autoload.php';
-
-if (!file_exists($autoload)) {
-    throw new RuntimeException(
-        'Autoload do Composer não encontrado. Execute composer install na raiz do projeto.'
-    );
-}
-
+$autoload=dirname(__DIR__,2).'/vendor/autoload.php';
+if(!file_exists($autoload)) throw new RuntimeException('Execute composer install na raiz do projeto.');
 require_once $autoload;

@@ -1,0 +1,2 @@
+<?php
+class EquipamentoRepository extends Repository { public function all():array{return $this->db->query('SELECT e.*,c.nome cliente FROM equipamentos e JOIN clientes c ON c.id=e.cliente_id ORDER BY e.id DESC')->fetchAll();} public function create(array $d):void{$s=$this->db->prepare('INSERT INTO equipamentos(cliente_id,modelo,numero_serie) VALUES(?,?,?)');$s->execute([(int)$d['cliente_id'],trim($d['modelo']),trim($d['numero_serie'])]);} }

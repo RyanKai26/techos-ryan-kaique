@@ -1,0 +1,2 @@
+<?php
+class ClienteRepository extends Repository { public function all():array{return $this->db->query('SELECT * FROM clientes ORDER BY id DESC')->fetchAll();} public function create(array $d):int{$s=$this->db->prepare('INSERT INTO clientes(nome,email,telefone) VALUES(:n,:e,:t)');$s->execute(['n'=>trim($d['nome']),'e'=>$d['email']??null,'t'=>$d['telefone']??null]);return (int)$this->db->lastInsertId();} public function delete(int $id):void{$s=$this->db->prepare('DELETE FROM clientes WHERE id=?');$s->execute([$id]);} }
