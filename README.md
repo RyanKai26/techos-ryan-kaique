@@ -1,48 +1,39 @@
-﻿# Sistema TechOS - Gestão de Ordens de Serviço
+# TechOS — Gestão de Ordens de Serviço
 
-**Aluno:** Ryan Kaique  
-**Instituição:** SENAI Belo Jardim  
-**Turma:** 251.009 NEM SESI  
-**Professor:** Ryan Oliveira  
+Projeto acadêmico SENAI Belo Jardim. Aplicação PHP 8 + MySQL/MariaDB com autenticação, clientes, equipamentos, ordens de serviço, API JWT e arquitetura MVC.
 
-## Descrição
-Sistema de gestão de ordens de serviço, desenvolvido como atividade prática do curso de Desenvolvimento de Sistemas.
+## Requisitos
+- XAMPP com PHP 8+ e MySQL/MariaDB;
+- Composer 2;
+- Git (opcional).
 
-## Objetivo
-Organizar clientes, equipamentos e ordens de serviço, aplicando conceitos de desenvolvimento de sistemas.
+## Instalação local (Windows/XAMPP)
+1. Extraia a pasta `techos-ryan-kaique` em `C:\xampp\htdocs\techos-ryan-kaique`.
+2. Inicie Apache e MySQL no XAMPP.
+3. Abra `http://localhost/phpmyadmin`, importe `database/schema.sql`.
+4. Copie `.env.example` para `.env` e ajuste banco e `JWT_SECRET`.
+5. No terminal, dentro da pasta do projeto, execute `composer install`.
+6. Abra `http://localhost/techos-ryan-kaique/public/`.
 
-## Arquitetura do Sistema
+## Primeiro acesso
+- E-mail: `admin@techos.local`
+- Senha: `Admin@123`
+Altere a senha do administrador após o primeiro acesso. A senha inicial é configurada pelo hash inserido no schema.
 
-O TechOS utiliza uma arquitetura cliente-servidor dividida em três camadas:
+## Funcionalidades
+- Login com sessão PHP e hash de senha;
+- Cadastro de clientes e equipamentos;
+- Abertura de OS e atualização de status/valor;
+- API: `GET /api/health`, `POST /api/login`, `GET /api/clientes`, `GET /api/ordens`;
+- JWT HS256 com expiração de 8 horas;
+- PDO, prepared statements, transação e índice;
+- UI responsiva, documentação OpenAPI e testes básicos.
 
-- **Frontend:** interface web desenvolvida com HTML5, CSS3 e JavaScript.## Configuração do ambiente
+## Testes
+`composer install` e `php tests/run.php`. Verifique sintaxe com `php -l`. A pipeline está em `.github/workflows/ci.yml`.
 
-O projeto utiliza variáveis de ambiente para configurar o servidor e a conexão com o banco de dados.
+## Estrutura
+`public/` interface e ponto de entrada; `src/models`, `controllers`, `repositories`, `views`, `routes`, `config`; `database/` schema; `docs/` documentação; `tests/` testes.
 
-### Como configurar
-
-1. Crie uma cópia do arquivo `.env.example`.
-2. Renomeie a cópia para `.env`.
-3. Ajuste os valores conforme seu ambiente local.
-
-### Variáveis disponíveis
-
-- APP_PORT: porta do servidor.
-- DB_HOST: endereço do banco de dados.
-- DB_PORT: porta do MySQL.
-- DB_NAME: nome do banco de dados.
-- DB_USER: usuário do banco.
-- DB_PASS: senha do banco.
-- JWT_SECRET: chave secreta para autenticação.
-
-**Importante:** o arquivo `.env` não deve ser enviado ao GitHub.
-- **Backend:** API desenvolvida com Node.js ou PHP/XAMPP, responsável pelas regras de negócio.
-- **Banco de dados:** MySQL, responsável pelo armazenamento das informações.
-
-A comunicação entre Frontend e Backend utiliza HTTP e JSON.
-O Backend se comunica com o MySQL por SQL/TCP, na porta 3306.
-
-### Diagrama de Arquitetura
-
-![Arquitetura TechOS](docs/arquitetura-techos.png)
-
+## Observações honestas de entrega
+O pacote não cria Issues, Projects, PRs, tags/releases nem publica hospedagem automaticamente. A hospedagem em nuvem, HTTPS, métricas reais de carga, auditoria Lighthouse e aprovação do GitHub Actions precisam ser executadas e comprovadas no ambiente correspondente. Veja `docs/DOSSIE_SPRINTS.md` e `docs/DEPLOY.md`.

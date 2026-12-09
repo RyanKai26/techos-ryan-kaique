@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: TechOS API
+  version: 1.0.0
+  description: API de consulta e autenticação do TechOS
+servers:
+  - url: http://localhost/techos-ryan-kaique/public
+paths:
+  /api/health:
+    get:
+      summary: Verifica disponibilidade
+      responses:
+        '200': {description: Serviço disponível}
+  /api/login:
+    post:
+      summary: Autentica usuário e retorna JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [email, senha], properties: {email: {type: string, format: email}, senha: {type: string}}}
+      responses:
+        '200': {description: Token emitido}
+        '401': {description: Credenciais inválidas}
+  /api/clientes:
+    get:
+      security: [{bearerAuth: []}]
+      summary: Lista clientes
+      responses:
+        '200': {description: Lista retornada}
+        '401': {description: Token inválido ou ausente}
+  /api/ordens:
+    get:
+      security: [{bearerAuth: []}]
+      summary: Lista ordens de serviço
+      responses:
+        '200': {description: Lista retornada}
+        '401': {description: Token inválido ou ausente}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}

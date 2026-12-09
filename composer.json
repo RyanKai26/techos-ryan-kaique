@@ -1,0 +1,8 @@
+{
+  "name": "ryankaique/techos",
+  "description": "TechOS - Gestão de Ordens de Serviço da TechServices",
+  "type": "project",
+  "require": {"php": ">=8.0", "ext-pdo": "*", "ext-pdo_mysql": "*", "firebase/php-jwt": "^7.0", "vlucas/phpdotenv": "^5.6"},
+  "autoload": {"classmap": ["src/"]},
+  "scripts": {"test": "php tests/run.php"}
+}
